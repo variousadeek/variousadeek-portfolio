@@ -327,3 +327,215 @@ footer {
         font-size: 28px;
     }
 }
+
+
+/* =================================
+   PORTFOLIO PROFESSIONAL UPGRADE
+================================= */
+
+/* Smooth page behavior */
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
+}
+
+::selection {
+    background: #64a9e8;
+    color: #101114;
+}
+
+/* Better section spacing */
+.section {
+    padding-top: 110px;
+    padding-bottom: 110px;
+}
+
+/* Projects introduction */
+.projects-intro {
+    max-width: 600px;
+    color: var(--muted);
+    margin-top: -20px;
+    margin-bottom: 35px;
+}
+
+/* Project cards */
+.projects-grid {
+    align-items: stretch;
+}
+
+.project-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-height: 330px;
+    background: linear-gradient(145deg, #1c1e24, #15161a);
+    border: 1px solid #30343d;
+    border-radius: 14px;
+    padding: 28px;
+    transition: transform 0.3s ease,
+                border-color 0.3s ease,
+                box-shadow 0.3s ease;
+}
+
+.project-card:hover {
+    transform: translateY(-8px);
+    border-color: var(--accent);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.25);
+}
+
+.project-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 28px;
+}
+
+.project-number {
+    font-size: 12px;
+    letter-spacing: 2px;
+    color: var(--muted);
+}
+
+.project-status {
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    padding: 5px 9px;
+    border-radius: 20px;
+}
+
+.project-status.completed {
+    color: #8ce0ac;
+    background: rgba(76, 175, 112, 0.12);
+}
+
+.project-status.progress {
+    color: #e8c477;
+    background: rgba(232, 196, 119, 0.12);
+}
+
+.project-status.planned {
+    color: #aab4c4;
+    background: rgba(170, 180, 196, 0.12);
+}
+
+.project-card h3 {
+    font-size: 21px;
+    margin-bottom: 10px;
+}
+
+.project-card p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.tech-stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 22px;
+}
+
+.tech-stack span {
+    font-size: 11px;
+    color: #c6dff3;
+    background: rgba(100, 169, 232, 0.10);
+    border: 1px solid rgba(100, 169, 232, 0.2);
+    border-radius: 5px;
+    padding: 5px 9px;
+}
+
+.project-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+    margin-top: auto;
+    padding-top: 25px;
+}
+
+.project-links a {
+    color: var(--accent);
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.project-links a:hover {
+    color: #a6d5fa;
+}
+
+.project-note {
+    font-size: 12px !important;
+    margin-top: 20px;
+}
+
+/* Contact section */
+.contact-description {
+    max-width: 650px;
+    margin: 0 auto 30px;
+    color: var(--muted);
+}
+
+.contact-actions {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.social-links {
+    margin-top: 35px;
+}
+
+.social-links a {
+    color: var(--muted);
+    transition: color 0.2s ease;
+}
+
+/* Keyboard accessibility */
+a:focus-visible,
+button:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 5px;
+}
+
+/* Responsive improvements */
+@media (max-width: 768px) {
+    .section {
+        padding-top: 75px;
+        padding-bottom: 75px;
+    }
+
+    .project-card {
+        min-height: 300px;
+    }
+}
+
+@media (max-width: 480px) {
+    .project-card {
+        padding: 22px;
+    }
+
+    .project-links {
+        gap: 12px;
+    }
+
+    .contact-actions {
+        flex-direction: column;
+    }
+
+    .contact-actions .btn {
+        text-align: center;
+    }
+}
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}
