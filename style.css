@@ -856,18 +856,93 @@ button:focus-visible {
     z-index: 1;
 }
 
-/* Mobile and accessibility */
-@media (max-width: 600px) {
-    .bubble:nth-child(2),
-    .bubble:nth-child(6),
-    .bubble:nth-child(8) {
-        display: none;
+
+/* MOBILE BUBBLE SUPPORT */
+
+@media (max-width: 768px) {
+
+    .hero {
+        position: relative;
+        overflow: hidden;
+        min-height: 85vh;
     }
-}
+
+    .hero-content,
+    .hero-card {
+        position: relative;
+        z-index: 2;
+    }
+
+    .hero-card {
+        animation: none;
+    }
+
+    .bubble-background {
+        position: absolute;
+        inset: 0;
+        display: block;
+        overflow: hidden;
+        pointer-events: none;
+        z-index: 0;
+    }
+
+    .bubble {
+        display: block !important;
+        animation-play-state: running !important;
+        opacity: 1;
+    }
 
 @media (prefers-reduced-motion: reduce) {
     .bubble,
     .typing-cursor {
         animation: none !important;
+    }
+}
+
+
+/* MOBILE TYPING EFFECT */
+
+@media (max-width: 600px) {
+
+    .typing-line {
+        font-size: 19px;
+        min-height: 55px;
+        line-height: 1.5;
+        overflow-wrap: anywhere;
+    }
+
+    #typedText {
+        display: inline;
+    }
+
+    .typing-cursor {
+        display: inline-block;
+    }
+}
+
+
+/* SMALL SCREEN BUBBLE ADJUSTMENTS */
+
+@media (max-width: 480px) {
+
+    .bubble {
+        background: rgba(100, 169, 232, 0.12);
+        border-color: rgba(100, 169, 232, 0.4);
+    }
+
+    .bubble:nth-child(1) {
+        --size: 25px;
+    }
+
+    .bubble:nth-child(2) {
+        --size: 40px;
+    }
+
+    .bubble:nth-child(6) {
+        --size: 45px;
+    }
+
+    .bubble:nth-child(8) {
+        --size: 35px;
     }
 }
