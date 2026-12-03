@@ -13,7 +13,7 @@
 </head>
 
 <body>
-
+    <div class="scroll-progress" id="scrollProgress"></div>
     <!-- Navigation -->
     <header>
         <nav class="navbar">
@@ -35,6 +35,22 @@
     <!-- Hero Section -->
     <section class="hero" id="home">
 
+        <!-- Animated background bubbles -->
+        <div class="bubble-background" aria-hidden="true">
+            <span class="bubble"></span>
+            <span class="bubble"></span>
+            <span class="bubble"></span>
+            <span class="bubble"></span>
+            <span class="bubble"></span>
+            <span class="bubble"></span>
+            <span class="bubble"></span>
+            <span class="bubble"></span>
+            <span class="bubble"></span>
+            <span class="bubble"></span>
+            <span class="bubble"></span>
+            <span class="bubble"></span>
+        </div>
+
         <div class="hero-content">
             <p class="welcome">SOFTWARE ENGINEERING STUDENT</p>
 
@@ -42,7 +58,11 @@
                 Building Ideas Into <span>Digital Solutions.</span>
             </h1>
 
-            <h2>Developer in Progress | Creative Problem Solver</h2>
+            
+            <h2 class="typing-line">
+                I'm a <span id="typedText"></span><span class="typing-cursor">|</span>
+            </h2>
+
 
             <p class="hero-description">
                 I'm Abubakar, a software engineering student passionate

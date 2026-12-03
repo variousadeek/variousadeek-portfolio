@@ -539,3 +539,335 @@ button:focus-visible {
         transition-duration: 0.01ms !important;
     }
 }
+
+
+/* HERO ENTRANCE ANIMATIONS */
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(35px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-15px);
+    }
+}
+
+.hero-content {
+    animation: fadeUp 1s ease both;
+}
+
+.hero-card {
+    animation: fadeIn 1.2s ease both,
+               float 4s ease-in-out 1.2s infinite;
+}
+
+.hero .welcome {
+    animation: fadeIn 1s ease both;
+}
+
+.hero h1 {
+    animation: fadeUp 1s ease 0.2s both;
+}
+
+.hero h2 {
+    animation: fadeUp 1s ease 0.4s both;
+}
+
+.hero-description {
+    animation: fadeUp 1s ease 0.6s both;
+}
+
+.hero-buttons {
+    animation: fadeUp 1s ease 0.8s both;
+}
+
+
+/* PROJECT CARD ANIMATIONS */
+
+.project-card {
+    transition:
+        transform 0.4s ease,
+        border-color 0.4s ease,
+        box-shadow 0.4s ease;
+}
+
+.project-card:hover {
+    transform: translateY(-10px) scale(1.02);
+    border-color: #64a9e8;
+    box-shadow: 0 15px 40px rgba(100, 169, 232, 0.12);
+}
+
+.project-card h3 {
+    transition: color 0.3s ease;
+}
+
+.project-card:hover h3 {
+    color: #64a9e8;
+}
+
+.tech-stack span {
+    transition: transform 0.3s ease,
+                background 0.3s ease;
+}
+
+.tech-stack span:hover {
+    transform: translateY(-3px);
+    background: rgba(100, 169, 232, 0.22);
+}
+
+
+/* SCROLL REVEAL */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(35px);
+    transition: opacity 0.8s ease,
+                transform 0.8s ease;
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+
+    .reveal {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+.scroll-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 0%;
+    height: 3px;
+    background: #64a9e8;
+    z-index: 9999;
+    transition: width 0.1s linear;
+}
+
+
+/* ==============================
+   ANIMATED TYPING INTRODUCTION
+============================== */
+
+.typing-line {
+    min-height: 1.6em;
+}
+
+#typedText {
+    color: #64a9e8;
+}
+
+.typing-cursor {
+    display: inline-block;
+    color: #64a9e8;
+    margin-left: 3px;
+    animation: cursorBlink 0.7s infinite;
+}
+
+@keyframes cursorBlink {
+    50% {
+        opacity: 0;
+    }
+}
+
+/* ==============================
+   FLOATING BUBBLE BACKGROUND
+============================== */
+
+.hero {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+}
+
+.bubble-background {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.bubble {
+    position: absolute;
+    bottom: -100px;
+    left: var(--left);
+    width: var(--size);
+    height: var(--size);
+    border-radius: 50%;
+
+    background: rgba(100, 169, 232, 0.08);
+    border: 1px solid rgba(100, 169, 232, 0.28);
+
+    box-shadow:
+        inset 0 0 12px rgba(100, 169, 232, 0.08),
+        0 0 15px rgba(100, 169, 232, 0.05);
+
+    animation: bubbleRise var(--duration) linear infinite;
+    animation-delay: var(--delay);
+}
+
+.bubble:nth-child(1) {
+    --left: 5%;
+    --size: 35px;
+    --duration: 13s;
+    --delay: 0s;
+}
+
+.bubble:nth-child(2) {
+    --left: 15%;
+    --size: 65px;
+    --duration: 18s;
+    --delay: 3s;
+}
+
+.bubble:nth-child(3) {
+    --left: 25%;
+    --size: 20px;
+    --duration: 11s;
+    --delay: 1s;
+}
+
+.bubble:nth-child(4) {
+    --left: 38%;
+    --size: 45px;
+    --duration: 16s;
+    --delay: 5s;
+}
+
+.bubble:nth-child(5) {
+    --left: 48%;
+    --size: 25px;
+    --duration: 12s;
+    --delay: 2s;
+}
+
+.bubble:nth-child(6) {
+    --left: 58%;
+    --size: 75px;
+    --duration: 20s;
+    --delay: 4s;
+}
+
+.bubble:nth-child(7) {
+    --left: 68%;
+    --size: 30px;
+    --duration: 14s;
+    --delay: 1s;
+}
+
+.bubble:nth-child(8) {
+    --left: 78%;
+    --size: 55px;
+    --duration: 17s;
+    --delay: 6s;
+}
+
+.bubble:nth-child(9) {
+    --left: 88%;
+    --size: 22px;
+    --duration: 12s;
+    --delay: 2s;
+}
+
+.bubble:nth-child(10) {
+    --left: 95%;
+    --size: 40px;
+    --duration: 15s;
+    --delay: 7s;
+}
+
+.bubble:nth-child(11) {
+    --left: 33%;
+    --size: 18px;
+    --duration: 19s;
+    --delay: 8s;
+}
+
+.bubble:nth-child(12) {
+    --left: 73%;
+    --size: 28px;
+    --duration: 13s;
+    --delay: 5s;
+}
+
+@keyframes bubbleRise {
+    0% {
+        transform: translateY(0) translateX(0) scale(0.8);
+        opacity: 0;
+    }
+
+    15% {
+        opacity: 0.8;
+    }
+
+    50% {
+        transform: translateY(-45vh) translateX(25px) scale(1);
+    }
+
+    85% {
+        opacity: 0.6;
+    }
+
+    100% {
+        transform: translateY(-100vh) translateX(-20px) scale(1.2);
+        opacity: 0;
+    }
+}
+
+/* Keep the content above the background */
+.hero-content,
+.hero-card {
+    position: relative;
+    z-index: 1;
+}
+
+/* Mobile and accessibility */
+@media (max-width: 600px) {
+    .bubble:nth-child(2),
+    .bubble:nth-child(6),
+    .bubble:nth-child(8) {
+        display: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .bubble,
+    .typing-cursor {
+        animation: none !important;
+    }
+}
